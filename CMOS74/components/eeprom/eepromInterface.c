@@ -73,14 +73,51 @@ int eepromInterface(char rxBuffer[50]){
 
         buf[0] = readHex(stringToString(str,rxBuffer,2));
         rxBuffer++;        
-        rxBuffer++;       
-        //writeEeprom(buf, 0,1);
+        rxBuffer++;      
+        //buf[0] = 55; 
+
+        writeEeprom(buf, 0,1);
          ESP_LOGE(TAG, "%s ", buf);
-       /*buf[0] = readHex(stringToString(str,rxBuffer,2));
+        buf[0] = readHex(stringToString(str,rxBuffer,2));
+          //      buf[0] = 44; 
+
         rxBuffer++;        
-        rxBuffer++;       
+        rxBuffer++;     
         writeEeprom(buf, 1,1);
+        
+        if (EEPROM_INTERFACE_DEBUG) ESP_LOGE(TAG, "%s ", str);
+    }
+
+    else if ((strcmp(EEPROM_BYTE_WRITE_HEADER,str)) == 0) {
+
+        /* Format : 
+        * jk+eeW
+        * Address   : HEX4 
+        * Separator : SEPARATOR
+        * Data buff : XX
         */
+        uint8_t buf[16];
+
+        setBlockAddr(readHex(stringToString(str,rxBuffer,4)));
+        rxBuffer++;        
+        rxBuffer++;         
+        rxBuffer++;        
+        rxBuffer++; 
+
+        if (!serparator(rxBuffer)){
+            ESP_LOGE(TAG, "Code Erreur : Separator not detected");
+            return -1;
+        }
+        rxBuffer++; 
+
+        buf[0] = readHex(stringToString(str,rxBuffer,2));
+        rxBuffer++;        
+        rxBuffer++;      
+        //buf[0] = 55; 
+
+        writeEeprom(buf, getBlockAddr(),1);
+        ESP_LOGE(TAG, "%s ", buf);
+               
         if (EEPROM_INTERFACE_DEBUG) ESP_LOGE(TAG, "%s ", str);
     }
 

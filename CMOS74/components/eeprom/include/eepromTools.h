@@ -14,6 +14,7 @@ void readEepromByte(void);
 unsigned char* getReadBuffer(void);
 unsigned char* getWriteBuffer(void);
 void setBlockAddr(uint32_t addr);
+uint32_t getBlockAddr(void);
 void setBlockSize(uint16_t size);
 
 

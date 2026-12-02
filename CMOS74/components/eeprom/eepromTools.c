@@ -48,6 +48,10 @@ void setBlockAddr(uint32_t addr){
     block_addr = addr;
 }
 
+uint32_t getBlockAddr(void){
+    return block_addr;
+}
+
 void setBlockSize(uint16_t size){
     block_size = size;
 }
