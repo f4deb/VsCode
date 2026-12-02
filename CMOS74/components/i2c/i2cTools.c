@@ -54,7 +54,7 @@ uint8_t I2cBusInit(void){
 
     ESP_ERROR_CHECK(i2c_new_master_bus(&i2c_bus_config, &i2c1_bus_handle));
 
-    eepromInit();
+    //eepromInit();
 
 
 
