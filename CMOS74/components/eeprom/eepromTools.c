@@ -10,11 +10,15 @@
 #include "esp_log.h"
 
 #include "../i2c/include/i2cTools.h"
+#include "../uartUtils/include/uartUtils.h"
+
+
+#include "../uartCommand/include/uartCommand.h"
+#include "../../../../esp-idf/components/esp_driver_uart/include/driver/uart.h"
 
 #include "../driverCmos/eeprom/include/i2cEeprom.h"
 
 uint8_t LENGTH = 48;
-
 
 static uint8_t write_buf[];
 static uint8_t read_buf[];
@@ -22,7 +26,6 @@ static uint32_t block_addr = 0;
 static uint8_t block_size = 0;
 
 static i2c_eeprom_handle_t eeprom_handle;
-
 
 static void disp_buf(uint8_t *write_buf, int len)
 {
@@ -91,12 +94,17 @@ void writeEeprom(uint8_t value[], uint32_t addr, uint8_t length){
 void readEepromAll(void){
     ESP_ERROR_CHECK(i2c_eeprom_read(eeprom_handle, block_addr, read_buf, LENGTH));
     disp_buf(read_buf, LENGTH);
+        uartBufferBackLF(read_buf, 5);
+
     vTaskDelay(50);
 }
 
 void readEepromBloc(void){
     ESP_ERROR_CHECK(i2c_eeprom_read(eeprom_handle, block_addr, read_buf, block_size));
     disp_buf(read_buf, block_size);
+    uartBufferBackLF(read_buf, block_size);
+
+
     vTaskDelay(50);
 }
 
@@ -104,5 +112,7 @@ void readEepromByte(){
     setBlockSize(1);
     ESP_ERROR_CHECK(i2c_eeprom_read(eeprom_handle, block_addr, read_buf, block_size));
     disp_buf(read_buf, block_size);
+    uartBufferBackLF(read_buf, block_size);
+
     vTaskDelay(50);
 }

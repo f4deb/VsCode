@@ -28,6 +28,29 @@ void uartDataBackLF(char status[50]){
         uart_write_bytes(COMMAND_UART_PORT_NUM, status, strlen(status));
 }
 
+void uartBufferBackLF(uint8_t *write_buf, int len)
+{
+    char *tata = write_buf;
+    char strz[4] = "1";
+
+    int i;
+    for (i = 0; i < len; i++) {
+
+    sprintf(strz,"%02x ", tata[i]);
+        uart_write_bytes(COMMAND_UART_PORT_NUM, tata, len);
+        if ((i + 1) % 16 == 0) {
+          uart_write_bytes(COMMAND_UART_PORT_NUM, "\n", 1);
+        }
+    }
+    uart_write_bytes(COMMAND_UART_PORT_NUM, "\n", 1);
+}
+
+
+        //printf("%02x ", write_buf[i]);
+
+
+
+
 /**
  * @brief : Write data back to the UART 06/2026
  *
