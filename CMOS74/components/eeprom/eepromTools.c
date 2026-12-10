@@ -94,8 +94,7 @@ void writeEeprom(uint8_t value[], uint32_t addr, uint8_t length){
 void readEepromAll(void){
     ESP_ERROR_CHECK(i2c_eeprom_read(eeprom_handle, block_addr, read_buf, LENGTH));
     disp_buf(read_buf, LENGTH);
-        uartBufferBackLF(read_buf, 5);
-
+    uartBufferBackLF(read_buf, LENGTH);
     vTaskDelay(50);
 }
 
@@ -103,8 +102,6 @@ void readEepromBloc(void){
     ESP_ERROR_CHECK(i2c_eeprom_read(eeprom_handle, block_addr, read_buf, block_size));
     disp_buf(read_buf, block_size);
     uartBufferBackLF(read_buf, block_size);
-
-
     vTaskDelay(50);
 }
 

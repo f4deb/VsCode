@@ -25,6 +25,10 @@
 //#include "../Oled/include/OledInterface.h"
 #include "../i2c/include/i2cInterface.h"
 #include "../i2c/include/i2cInterfaceDescriptor.h"
+#include "../sevenSegments/include/sevenSegments.h"
+#include "../sevenSegments/include/sevenSegmentsInterface.h"
+#include "../sevenSegments/include/sevenSegmentsInterfaceDescriptor.h"
+
 //#include "../sensor/include/sensorInterface.h"
 #include "../uartUtils/include/uartUtils.h"
 
@@ -171,11 +175,15 @@ void interface_task(void *arg){
                     errorStoreInterface(rxBuffer+5);         
                 }      
 
+                //SEVEN SEGMENTS
+                else if ((strcmp(ERROR_STORE_INTERFACE_HEADER,str)) == 0) {  
+                    sevenSegmentsInterface(rxBuffer+5);
+                }    
                 /*        
                 // Oled
                 else if ((strcmp(OLED_INTERFACE_HEADER,str)) == 0) {
                     //oledInterface(rxBuffer+5);
-                }            
+                }                                
                 // SENSOR
                 else if ((strcmp(SENSOR_INTERFACE_HEADER,str)) == 0) {
                     //sensorInterface(rxBuffer+5);

@@ -30,26 +30,27 @@ void uartDataBackLF(char status[50]){
 
 void uartBufferBackLF(uint8_t *write_buf, int len)
 {
-    char *tata = write_buf;
-    char strz[4] = "1";
+    char tata[4];
 
-    int i;
-    for (i = 0; i < len; i++) {
+    for (int i = 0; i < len; i++)
+    {
+        // Conversion en hexadécimal sur 2 caractères
+        //sprintf(tata, "%02X ", write_buf[i]);
+        snprintf(tata, sizeof(tata), "%02X ", write_buf[i]);
 
-    sprintf(strz,"%02x ", tata[i]);
-        uart_write_bytes(COMMAND_UART_PORT_NUM, tata, len);
-        if ((i + 1) % 16 == 0) {
-          uart_write_bytes(COMMAND_UART_PORT_NUM, "\n", 1);
+        // Envoi des 3 caractères sur UART
+        uart_write_bytes(COMMAND_UART_PORT_NUM, tata, 3);
+
+        // Retour à la ligne toutes les 16 valeurs
+        if ((i + 1) % 16 == 0)
+        {
+            uart_write_bytes(COMMAND_UART_PORT_NUM, "\n", 2);
         }
     }
-    uart_write_bytes(COMMAND_UART_PORT_NUM, "\n", 1);
+
+    // Retour à la ligne final
+    uart_write_bytes(COMMAND_UART_PORT_NUM, "\n", 2);
 }
-
-
-        //printf("%02x ", write_buf[i]);
-
-
-
 
 /**
  * @brief : Write data back to the UART 06/2026
