@@ -84,6 +84,7 @@ void createInterfaceDescriptor(){
     initErrorStoreInterfaceDesriptor();
     initEepromInterfaceDescriptor();
     initI2cInterfaceDescriptor();
+    initSevenSegmentsInterfaceDesriptor();
 
 }
 
@@ -111,6 +112,7 @@ void createInterfaceDescriptorToList(InterfaceDescriptor* descriptor){
         addInterfaceDescriptorToList(getErrorStoreInterfaceDescriptor());
         addInterfaceDescriptorToList(getEepromInterfaceDescriptor());
         addInterfaceDescriptorToList(getI2cInterfaceDescriptor());
+        addInterfaceDescriptorToList(getSevenSegmentsInterfaceDescriptor());
     }    
 }
 

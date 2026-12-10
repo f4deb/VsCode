@@ -18,7 +18,7 @@
 #include "../uartCommand/include/uartCommand.h"
 #include "../../../../esp-idf/components/esp_driver_uart/include/driver/uart.h"
 
-#define TAG "CPU Led Interface "
+#define TAG "Seven Segments Interface "
 
 
 uint8_t helSevenSegmentsdIndex = 0;
@@ -27,7 +27,7 @@ void sevenSegmentsInterface(char rxBuffer[50]){
     char str[SEVEN_SEGMENTS_INTERFACE_COMMAND_SIZE];
     char status[50];
 
-    uint8_t ledNumber = 0;
+    uint8_t segmentNumber = 0;
     uint8_t ledColor = 0;
     uint8_t s_led_state = 0;
     uint8_t value8 = 0;
@@ -40,7 +40,7 @@ void sevenSegmentsInterface(char rxBuffer[50]){
    
     if ((strcmp(WRITE_ONE_SEVEN_SEGMENTS_HEADER,str)) == 0) {
         // Lecture 3 paramètres
-        ledNumber = readHex(stringToString(str,rxBuffer,2));
+        segmentNumber = readHex(stringToString(str,rxBuffer,2));
         rxBuffer++;        
         rxBuffer++;        
 
@@ -58,7 +58,7 @@ void sevenSegmentsInterface(char rxBuffer[50]){
     }
     else if ((strcmp(WRITE_TWO_SEVEN_SEGMENTS_HEADER,str)) == 0) {
         // Lecture 3 paramètres
-        ledNumber = readHex(stringToString(str,rxBuffer,2));
+        segmentNumber = readHex(stringToString(str,rxBuffer,2));
         rxBuffer++;        
         rxBuffer++;        
 
@@ -76,7 +76,7 @@ void sevenSegmentsInterface(char rxBuffer[50]){
     else if ((strcmp(WRITE_THREE_SEVEN_SEGMENTS_HEADER,str)) == 0) {
 
  // Lecture 3 paramètres
-        ledNumber = readHex(stringToString(str,rxBuffer,2));
+        segmentNumber = readHex(stringToString(str,rxBuffer,2));
         rxBuffer++;        
         rxBuffer++;       
         ledColor = readHex(stringToString(str,rxBuffer,2));
@@ -96,7 +96,7 @@ void sevenSegmentsInterface(char rxBuffer[50]){
     }
     else if ((strcmp(WRITE_FOR_SEVEN_SEGMENTS_HEADER,str)) == 0) {
         // Lecture 2 paramètres
-        ledNumber = readHex(stringToString(str,rxBuffer,2));
+        segmentNumber = readHex(stringToString(str,rxBuffer,2));
         ledColor = readHex(stringToString(str,rxBuffer,2));
 
         // traitement
@@ -108,7 +108,7 @@ void sevenSegmentsInterface(char rxBuffer[50]){
         // Lecture 0 paramètre
 
         // traitement      
-        sevenSegmentsInterfaceDescriptor();
+        printSevenSegmentsInterfaceDescriptor();
     }
     else {
         ESP_LOGE(TAG, "Bad command");
