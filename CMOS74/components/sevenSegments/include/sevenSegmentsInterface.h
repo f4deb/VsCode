@@ -19,6 +19,6 @@
 
 #define SEVEN_SEGMENTS_HELP_HEADER "h"
 
-void sevenSegmentsInterface(char rxBuffer[50]);
+int sevenSegmentsInterface(char rxBuffer[50]);
 
 #endif

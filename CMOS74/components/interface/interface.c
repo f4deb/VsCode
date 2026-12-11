@@ -34,6 +34,15 @@
 
 #define TAG "Interface"
 
+int serparator(char rxsBuffer[2]){
+    if ((readHex(rxsBuffer)) != SEPARATOR){
+        return ERR_SEPARATOR;
+    }
+    else {
+        return 0;
+    }
+}
+
 const char* interface_err_to_name(esp_err_t err) {
     switch (err) {
         case ESP_ERR_NO_SEPARATOR:     return "ESP_ERR_SEPARATOR_MISSED";
@@ -178,7 +187,7 @@ void interface_task(void *arg){
                 }      
 
                 //SEVEN SEGMENTS
-                else if ((strcmp(ERROR_STORE_INTERFACE_HEADER,str)) == 0) {  
+                else if ((strcmp(SEVEN_SEGMENTS_INTERFACE_HEADER,str)) == 0) {  
                     sevenSegmentsInterface(rxBuffer+5);
                 }    
                 /*        

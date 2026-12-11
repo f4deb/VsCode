@@ -27,12 +27,7 @@
 static char str[EEPROM_INTERFACE_COMMAND_SIZE];
 
 
-int serparator(char rxsBuffer[2]){
-    if ((readHex(rxsBuffer)) != SEPARATOR){
-        return -1;
-    }
-    return 0;
-}
+
 
 int eepromInterface(char rxBuffer[50]){
 

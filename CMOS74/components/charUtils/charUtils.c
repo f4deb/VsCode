@@ -33,9 +33,10 @@ int readHex(char* str) {
     int result;
     if (sscanf(str, "%X", &result) ==1) {
          //ESP_LOGE(TAG, "Converted integer: %d\n", result);
+         result = 0;
     }
     else {
-        ESP_LOGE(TAG, "Conversion failed.\n");
+        ESP_LOGE(TAG, "Conversion Hex failed.\n");
     }
     return result;
 }
@@ -46,7 +47,7 @@ int readDec(char* str) {
          //ESP_LOGE(TAG, "Converted integer: %d\n", result);
     }
     else {
-        ESP_LOGE(TAG, "Conversion failed.\n");
+        ESP_LOGE(TAG, "Conversion Dec failed.\n");
     }
     return result;
 }
@@ -57,7 +58,7 @@ char readChar(char* str) {
          //ESP_LOGE(TAG, "Converted integer: %d\n", result);
     }
     else {
-        ESP_LOGE(TAG, "Conversion failed.\n");
+        ESP_LOGE(TAG, "Conversion char failed.\n");
     }
     return result;
 }

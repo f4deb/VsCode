@@ -21,14 +21,15 @@
 
 #define INDEX_MAX 20
 
-InterfaceList* getInterfaceList(void);
+#define SEPARATOR '-'
 
+int serparator(char rxsBuffer[2]);
+
+InterfaceList* getInterfaceList(void);
 
 char* getInterfaceName(char* name);
 char* getInterfaceDescription(char* descrptor);
 char* getInterfaceCommand(char* command);
-
-
 
 // Fonction pour traduire l'erreur en chaîne de caractères
 const char* interface_err_to_name(esp_err_t err);

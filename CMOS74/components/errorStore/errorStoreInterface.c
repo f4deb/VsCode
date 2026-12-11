@@ -87,22 +87,17 @@ void errorStoreInterface(char rxBuffer[50]){
 
     else if ((strcmp(WRITE_ERROR_HEADER,str)) == 0) {
         error_store_write(0x12345678, "ABCDEFGH");
-
         uartDataBackLF(status);
     }
     else if ((strcmp(CLEAR_ERROR_HEADER,str)) == 0) {
         error_store_clear();
         uartDataBackLF(status);
-    }
-    
+    }    
     else if ((strcmp(HELP_ERROR_STORE_HEADER,str)) == 0) {
-        // Lecture 0 paramètre
-
-        // traitement      
         errorStoreInterfaceDescriptor();
     }
     else {
-        ESP_LOGE(TAG, "Bad command");
+        ESP_LOGE(TAG, "Error Store Bad command");
         //ERR_COMMAND_INVALID
     }
 }

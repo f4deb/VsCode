@@ -12,6 +12,7 @@
 #include "../uartUtils/include/uartUtils.h"
 
 #include "../sevenSegments/include/sevenSegments.h"
+#include "../interface/include/constants.h"
 #include "../interface/include/interface.h"
 #include "../interface/include/interfaceDescriptor.h"
 
@@ -23,7 +24,7 @@
 
 uint8_t helSevenSegmentsdIndex = 0;
 
-void sevenSegmentsInterface(char rxBuffer[50]){
+int sevenSegmentsInterface(char rxBuffer[50]){
     char str[SEVEN_SEGMENTS_INTERFACE_COMMAND_SIZE];
     char status[50];
 
@@ -42,13 +43,18 @@ void sevenSegmentsInterface(char rxBuffer[50]){
         // Lecture 3 paramètres
         segmentNumber = readHex(stringToString(str,rxBuffer,2));
         rxBuffer++;        
+        rxBuffer++;      
+        
+        if (!serparator(rxBuffer)){
+            ESP_LOGE(TAG, "Code Erreur : Separator not detected");
+            return -1;
+        }
+        rxBuffer++; 
+
+        value8 = readHex(stringToString(str,rxBuffer,2));
+        rxBuffer++;        
         rxBuffer++;        
 
-        ledColor = readHex(stringToString(str,rxBuffer,2));
-        rxBuffer++;        
-        rxBuffer++;        
-
-        value8 = readDec(stringToString(str,rxBuffer,2));
       
         // traitement
         
@@ -113,4 +119,5 @@ void sevenSegmentsInterface(char rxBuffer[50]){
     else {
         ESP_LOGE(TAG, "Bad command");
     }
+    return 0;
 }
